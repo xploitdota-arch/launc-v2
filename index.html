@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Amaterasu • Minecraft Launcher</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="launcher">
+    <!-- Сайдбар (3 островка) -->
+    <aside class="sidebar">
+      <!-- Логотип сверху -->
+      <div class="sidebar-group logo-group">
+        <div class="sidebar-logo">
+          <div class="logo">天</div>
+        </div>
+      </div>
+
+      <!-- Основные кнопки -->
+      <div class="sidebar-group">
+        <button class="side-btn active" data-action="play" data-label="Играть">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </button>
+        
+        <button class="side-btn" data-action="versions" data-label="Версии">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+        </button>
+        
+        <button class="side-btn" data-action="friends" data-label="Друзья">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span class="badge" id="friendsBadge">3</span>
+        </button>
+        
+        <button class="side-btn" data-action="news" data-label="Новости">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16v16H4z"/>
+            <line x1="8" y1="9" x2="16" y2="9"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="12" y2="17"/>
+          </svg>
+        </button>
+      </div>
+
+
+    </aside>
+
+    <!-- Главная область -->
+    <div class="main-content">
+      <div class="top-bar">
+        <div class="top-left">
+          <div class="game-status">
+            <span class="status-dot"></span>
+            <span>Amaterasu 1.21.4 Онлайн</span>
+          </div>
+          
+          <div class="account-btn" id="accountBtn">
+            <img src="https://mc-heads.net/avatar/Steve/26" class="account-avatar">
+            <span class="account-name">Steve</span>
+            <span class="account-arrow">▼</span>
+          </div>
+        </div>
+        
+        <div class="top-right">
+          <div class="window-controls">
+            <button class="win-btn" id="minBtn">—</button>
+            <button class="win-btn close" id="closeBtn">×</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero (точно по центру) -->
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-label">MOST PLAYED</div>
+          <h1 class="hero-title">MINECRAFT</h1>
+          <div class="hero-subtitle">Amaterasu Launcher</div>
+          
+          <button class="play-btn" id="playBtn">PLAY</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <!-- Модальное окно Менеджера версий (как в старом лаунчере) -->
+  <div class="modal-overlay" id="versionsModal">
+    <div class="modal versions-modal-content">
+      <header class="modal-header">
+        <button class="modal-refresh" id="versionsRefresh" title="Обновить">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"/>
+            <polyline points="1 20 1 14 7 14"/>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+          </svg>
+        </button>
+        
+        <div class="modal-title">
+          <span class="modal-title-dash">────</span>
+          <span class="modal-title-text">Версии</span>
+          <span class="modal-title-dash">────</span>
+        </div>
+        
+        <button class="modal-close" id="versionsClose">×</button>
+      </header>
+
+      <div class="versions-toolbar">
+        <div class="search-wrap">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" class="search-input" id="versionSearch" placeholder="Поиск версии...">
+        </div>
+        
+        <div class="mc-version-wrap" id="mcVersionWrap" style="display:none;">
+          <select class="search-input" id="mcVersionSelect">
+            <option value="">Выбери версию Minecraft</option>
+          </select>
+        </div>
+        
+        <div class="filters">
+          <button class="filter-chip active" data-filter="release">Release</button>
+          <button class="filter-chip" data-filter="forge">Forge</button>
+          <button class="filter-chip" data-filter="optifine">OptiFine</button>
+          <button class="filter-chip" data-filter="forge-optifine">Forge + OptiFine</button>
+        </div>
+      </div>
+
+      <div class="versions-body">
+        <div class="versions-loading" id="versionsLoading" style="display:none;">
+          <div class="spinner"></div>
+          <div class="loading-text">Загрузка...</div>
+        </div>
+        
+        <div class="versions-list" id="versionsList"></div>
+        
+        <div class="versions-empty" id="versionsEmpty" style="display:none;">
+          Ничего не найдено
+        </div>
+      </div>
+
+      <div class="versions-status" id="versionsStatus"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
